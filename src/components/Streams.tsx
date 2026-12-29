@@ -24,7 +24,7 @@ export function Streams() {
         {STREAMS.map((x) => <Pathway key={x.id} stream={x} onOpen={(from) => setActive({ stream: x, from })} />)}
       </ul>
       {active && s && (
-        <PosterDialog title={s.name} subtitle={s.english} posters={s.posters} from={active.from} onClose={() => setActive(null)} />
+        <PosterDialog title={s.name} subtitle={s.english} posters={[s.flyer]} from={active.from} onClose={() => setActive(null)} />
       )}
     </section>
   );

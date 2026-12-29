@@ -4,7 +4,7 @@ import { ENVIRONMENTS } from './art/Environments';
 
 /** One subject stream: its own illustrated world with the official poster at the centre. */
 export function Pathway({ stream, onOpen }: { stream: Stream; onOpen: (from: DOMRect) => void }) {
-  const [cover] = stream.posters;
+  const cover = stream.names;
   const Environment = ENVIRONMENTS[stream.id];
   return (
     <li className={`path path-${stream.id}`} id={`path-${stream.id}`} data-live>

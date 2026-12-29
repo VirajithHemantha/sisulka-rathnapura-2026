@@ -6,35 +6,41 @@ export interface Stream {
   id: StreamId;
   name: string;
   english: string;
-  /** The first poster is shown on the card; all of them open in the viewer */
-  posters: Poster[];
+  /** Teacher list shown on the page */
+  names: Poster;
+  /** Original flyer, opened by the button */
+  flyer: Poster;
 }
 
-/** Teacher lists cut from the official 2029 flyers. To change a poster, replace its image files and update the size here. */
+/** To change a picture, replace its image files and update the size here. */
 export const STREAMS: Stream[] = [
   {
     // Biological and Physical Science share one official poster, so they share one card.
     id: 'science',
     name: 'විද්‍යා / ගණිත',
     english: 'Biological & Physical Science',
-    posters: [poster('teachers-science', 1600, 2025, '2029 විද්‍යා / ගණිත විෂයන් සහ ගුරුවරුන්')],
+    names: poster('names-science', 1600, 1924, '2029 විද්‍යා / ගණිත විෂයන් සහ ගුරුවරුන්'),
+    flyer: poster('science-maths', 1600, 1600, '2029 විද්‍යා / ගණිත විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය'),
   },
   {
     id: 'commerce',
     name: 'වාණිජ',
     english: 'Commerce',
-    posters: [poster('teachers-commerce', 1600, 2122, '2029 වාණිජ විෂයන් සහ ගුරුවරුන්')],
+    names: poster('names-commerce', 1600, 2021, '2029 වාණිජ විෂයන් සහ ගුරුවරුන්'),
+    flyer: poster('commerce', 1600, 1600, '2029 වාණිජ විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය'),
   },
   {
     id: 'tech',
     name: 'තාක්ෂණවේදය',
     english: 'Technology',
-    posters: [poster('teachers-tech', 1800, 2244, '2029 තාක්ෂණවේදය විෂයන් සහ ගුරුවරුන්')],
+    names: poster('names-tech', 1800, 2100, '2029 තාක්ෂණවේදය විෂයන් සහ ගුරුවරුන්'),
+    flyer: poster('technology', 1800, 1800, '2029 තාක්ෂණවේදය විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය'),
   },
   {
     id: 'arts',
     name: 'කලා',
     english: 'Arts',
-    posters: [poster('teachers-arts', 1800, 2459, '2029 කලා විෂයන් සහ ගුරුවරුන්')],
+    names: poster('names-arts', 1800, 2373, '2029 කලා විෂයන් සහ ගුරුවරුන්'),
+    flyer: poster('arts-2029', 1800, 2058, '2029 කලා විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය'),
   },
 ];
