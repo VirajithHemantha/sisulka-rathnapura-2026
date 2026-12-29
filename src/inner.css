@@ -69,6 +69,18 @@ main h2 { font-weight: 600; }
 .hero-date i { width: 2px; height: 1.5rem; background: var(--red); }
 .hero-place { font-weight: 600; }
 
+/* Scroll invitation: rests at the bottom of the screen until the student moves on */
+.cue { position: fixed; z-index: 4; left: 0; right: 0; bottom: 0; display: grid; justify-items: center; padding: 1.4rem 0 max(.4rem, env(safe-area-inset-bottom)); background: linear-gradient(rgb(10 18 48 / 0), rgb(10 18 48 / .92) 45%); color: var(--gold); pointer-events: none; transition: opacity .35s, visibility .35s; animation: cue-in .7s 2.4s var(--ease) backwards; }
+.cue.is-away { opacity: 0; visibility: hidden; }
+.cue button { display: grid; justify-items: center; gap: .15rem; padding: .1rem 1.5rem; border: 0; background: none; pointer-events: auto; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+.cue svg { width: 1.7rem; } .cue path { fill: none; stroke: currentColor; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; animation: cue-step 1.5s ease-in-out infinite; } .cue path:nth-child(2) { animation-delay: .18s; } .cue path:nth-child(3) { animation-delay: .36s; }
+@keyframes cue-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes cue-step { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+@media (max-height: 820px) and (max-width: 899px) { .hero { gap: .4rem; justify-content: flex-start; } .hero-stage { width: min(100%, 25rem, 42 * var(--vh)); } }
+@media (max-height: 720px) and (max-width: 899px) { .hero { padding-top: .9rem; gap: .3rem; justify-content: flex-start; } .hero-logo { width: 6.5rem; } .hero-stage { width: min(100%, 25rem, 37 * var(--vh)); } .hero-date { margin-top: .4rem; } }
+@media (max-height: 600px) and (max-width: 899px) { .hero-logo { width: 5.25rem; } .hero-stage { width: min(100%, 29 * var(--vh)); } .hero-text { margin-top: .2rem; } .hero-lead { line-height: 1.4; } }
+@media (prefers-reduced-motion: reduce) { .cue path { animation: none; opacity: 1; } }
+
 /* 3 — Letter on the desk */
 .desk { padding: 4.5rem 1.1rem 9rem; background: radial-gradient(60rem 40rem at 22% 8%, rgb(255 196 104 / .5), transparent 70%), linear-gradient(rgb(12 8 14 / .12), rgb(14 8 14 / .5)), url(/scene/desk.webp) 50% 0 / max(100%, 60rem); margin-top: -3.5rem; border-radius: 50% 50% 0 0 / 3.5rem 3.5rem 0 0; box-shadow: 0 -3px 0 #a5713f, 0 -24px 50px rgb(255 190 90 / .16); overflow: hidden; overflow: clip; }
 .desk-lamp { position: absolute; inset: 0; background: radial-gradient(80% 55% at 50% 42%, transparent 45%, rgb(8 5 14 / .55)); pointer-events: none; border-radius: inherit; }

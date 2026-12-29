@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from
 import { Opening } from './components/Opening';
 import { Hero } from './components/Hero';
 import { MusicButton } from './components/MusicButton';
+import { ScrollCue } from './components/ScrollCue';
 import { useMusic } from './useMusic';
 import { getStudentName } from './studentName';
 
@@ -71,6 +72,7 @@ export default function App() {
         {rest && <rest.Journey name={name} />}
       </main>
       <Opening name={name} onOpen={open} />
+      {opened && <ScrollCue />}
       {opened && <MusicButton playing={music.playing} onToggle={music.toggle} />}
     </>
   );

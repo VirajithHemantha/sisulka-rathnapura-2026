@@ -15,23 +15,17 @@ const scienceMaths = poster('science-maths', 1600, 1600, '2029 Science / Maths �
 /** To change a poster, replace its image files and update the size here. */
 export const STREAMS: Stream[] = [
   {
-    id: 'arts',
-    name: 'කලා',
-    english: 'Arts',
-    posters: [poster('arts', 1800, 2058, '2029 කලා විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය')],
+    // Biological and Physical Science share one official poster, so they share one card.
+    id: 'science',
+    name: 'විද්‍යා / ගණිත',
+    english: 'Biological & Physical Science',
+    posters: [scienceMaths],
   },
   {
     id: 'commerce',
     name: 'වාණිජ',
     english: 'Commerce',
     posters: [poster('commerce', 1600, 1600, '2029 වාණිජ විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය')],
-  },
-  {
-    // Biological and Physical Science share one official poster, so they share one card.
-    id: 'science',
-    name: 'විද්‍යා / ගණිත',
-    english: 'Biological & Physical Science',
-    posters: [scienceMaths],
   },
   {
     id: 'tech',
@@ -41,5 +35,11 @@ export const STREAMS: Stream[] = [
       poster('technology', 1800, 1800, '2029 තාක්ෂණවේදය විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය'),
       poster('technology-team', 2000, 1872, '2029 තාක්ෂණවේදය නව පන්ති සහ පෙර වසරවල ප්‍රතිඵල'),
     ],
+  },
+  {
+    id: 'arts',
+    name: 'කලා',
+    english: 'Arts',
+    posters: [poster('arts', 1800, 2058, '2029 කලා විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය')],
   },
 ];
