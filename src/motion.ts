@@ -70,7 +70,7 @@ export function initMotion(root: HTMLElement) {
     // Pathways: each world assembles around its poster
     q('.path').forEach((el: HTMLElement) => {
       const p = gsap.utils.selector(el);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 62%', once: true }, defaults: { ease: 'power3.out' } })
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 82%', once: true }, defaults: { ease: 'power3.out' } })
         .from(p('.path-text > *'), { opacity: 0, y: 30, duration: 0.8, stagger: 0.1 }, 0)
         .from(p('.path-env > *:not(.env-back)'), { opacity: 0, duration: 0.9, stagger: 0.12 }, 0.2)
         .from(p('.path-frame'), { opacity: 0, y: 60, rotationX: -14, transformPerspective: 900, transformOrigin: '50% 100%', duration: 1.1 }, 0.35);
@@ -86,7 +86,7 @@ export function initMotion(root: HTMLElement) {
       }
     });
 
-    // Transport: the bus drives in and the headline follows it
+    // Transport: headline first, then the bus drives in
     const bus = root.querySelector<HTMLElement>('[data-bus]');
     const land = root.querySelector<HTMLElement>('.valley-land');
     const road = root.querySelector<HTMLElement>('.road');
@@ -104,12 +104,11 @@ export function initMotion(root: HTMLElement) {
       const n = root.querySelector<HTMLElement>('[data-count]');
       const count = { v: 0 };
       if (n) n.textContent = '0';
-      gsap.timeline({ scrollTrigger: { trigger: '.valley', start: 'top 45%', once: true } })
-        .to(s, { t: 0.5, duration: 3.4, ease: 'power2.out', onUpdate: place }, 0)
-        .from(q('.valley-title .v-line'), { opacity: 0, y: 26, duration: 0.8, stagger: 0.15, ease: 'power3.out' }, 1.1)
-        .from(q('.valley-title b'), { opacity: 0, scale: 0.7, duration: 0.9, ease: 'power3.out' }, 1.2)
-        .to(count, { v: 18, duration: 1.5, ease: 'power2.out', onUpdate: () => { if (n) n.textContent = String(Math.round(count.v)); } }, 1.2)
-        .from(q('.valley-head > p'), { opacity: 0, y: 18, duration: 0.7 }, 2.1);
+      // The headline shows as soon as it enters the screen, so a quick scroll never misses it
+      gsap.timeline({ scrollTrigger: { trigger: '.valley-title', start: 'top 98%', once: true } })
+        .from(q('.valley-title .v-line, .valley-title b, .valley-head > p'), { opacity: 0, y: 18, duration: 0.45, stagger: 0.05, ease: 'power3.out' }, 0)
+        .to(count, { v: 18, duration: 0.9, ease: 'power2.out', onUpdate: () => { if (n) n.textContent = String(Math.round(count.v)); } }, 0);
+      gsap.to(s, { t: 0.5, duration: 2.8, ease: 'power2.out', onUpdate: place, scrollTrigger: { trigger: '.valley', start: 'top 60%', once: true } });
       const onResize = () => place();
       window.addEventListener('resize', onResize);
       q('[data-hill]').forEach((h: HTMLElement) => {
