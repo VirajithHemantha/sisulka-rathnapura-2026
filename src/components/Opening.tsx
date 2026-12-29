@@ -28,7 +28,7 @@ export function Opening({ name, onOpen }: { name: string; onOpen: () => void }) 
     <section className={`opening is-${phase}`} aria-label="ආරාධනාව">
       <div className="opening-card stripes">
         <h1 className="opening-title">
-          <span>සුබ</span> <span>ආරංචියක්!</span>
+          <span>සුභ</span> <span>අරංචියක්</span>
         </h1>
         <p className="opening-inside">{INSIDE.map((t) => <span key={t}>{t}</span>)}</p>
       </div>
@@ -89,7 +89,7 @@ export function Opening({ name, onOpen }: { name: string; onOpen: () => void }) 
                 <span>ආදරණීය {name},</span>
               </p>
             )}
-            <p className="label-line">ඔබේ අනාගතයට සුබ ඇරඹුමක්.</p>
+            <p className="label-line">ඔබේ අනාගතයට සුභ ඇරඹුමක්.</p>
           </div>
           <button type="button" className="btn btn-gold" onClick={open}>
             ආරාධනාව බලන්න
