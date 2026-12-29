@@ -15,7 +15,7 @@ Add the student's name to the address:
 | What | Where |
 | --- | --- |
 | Posters | Full size in `static/posters/`, a copy about 800px wide with the same name in `static/posters/thumb/` |
-| Which poster each subject shows | `src/data/streams.ts` (put the 2029 Commerce course poster there when available) |
+| Which poster each subject shows | `src/data/streams.ts` |
 | Results gallery | `src/data/results.ts` |
 | Background music | Replace `static/audio/sisulka-theme.m4a` (original instrumental made for this site) |
 | Bus routes, times, numbers | `src/data/transport.ts` |

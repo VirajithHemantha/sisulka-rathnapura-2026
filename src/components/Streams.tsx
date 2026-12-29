@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { STREAMS, type Stream } from '../data/streams';
-import { CONTACT, whatsappLink } from '../data/site';
 import { Edge, Words } from './Obj';
 import { Pathway } from './Pathway';
 import { PosterDialog } from './PosterDialog';
@@ -21,15 +20,7 @@ export function Streams() {
         {STREAMS.map((x) => <Pathway key={x.id} stream={x} onOpen={(from) => setActive({ stream: x, from })} />)}
       </ul>
       {active && s && (
-        <PosterDialog title={s.name} subtitle={s.english} posters={s.posters} from={active.from} onClose={() => setActive(null)}>
-          {s.inquiry && (
-            <div className="inquiry">
-              <p>{s.name} අංශයේ විෂයන් සහ ගුරුවරුන් පිළිබඳ විස්තර සඳහා අප අමතන්න.</p>
-              <a className="btn btn-green" href={whatsappLink(`2029 උසස් පෙළ ${s.name} (${s.english}) අංශය පිළිබඳ විස්තර දැනගැනීමට කැමතියි.`)} target="_blank" rel="noreferrer">WhatsApp පණිවිඩයක්</a>
-              <a className="btn btn-line" href={`tel:${CONTACT.phones[0].tel}`}>{CONTACT.phones[0].label}</a>
-            </div>
-          )}
-        </PosterDialog>
+        <PosterDialog title={s.name} subtitle={s.english} posters={s.posters} from={active.from} onClose={() => setActive(null)} />
       )}
     </section>
   );

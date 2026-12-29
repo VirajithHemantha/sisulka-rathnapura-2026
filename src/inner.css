@@ -105,9 +105,7 @@ main h2 { font-weight: 600; }
 .path-frame img { width: 100%; transition: transform .5s var(--ease); }
 .path-poster:hover .path-frame img { transform: scale(1.015); }
 .path-poster:focus-visible { outline: 3px solid var(--gold); outline-offset: 8px; box-shadow: none; }
-.path-caption { margin-top: 1rem; font-weight: 600; }
 .path-poster .gild { margin-top: 1.4rem; }
-.path-caption + .gild { margin-top: .7rem; }
 
 .path-arts { --edge: #3f0818; background: radial-gradient(40rem 30rem at 50% 22rem, #8a2236, transparent), linear-gradient(#3f0818, #5a1024); }
 .path-arts .path-env { background: radial-gradient(60% 75% at 50% 70%, #fff3c4, #ffce63 48%, #e58f2f); overflow: hidden; overflow: clip; -webkit-mask-image: linear-gradient(transparent, #000 1.4rem); mask-image: linear-gradient(transparent, #000 1.4rem); }

@@ -19,7 +19,6 @@ export function Pathway({ stream, onOpen }: { stream: Stream; onOpen: (from: DOM
           <span className="path-frame">
             <img src={cover.thumb} width={cover.width} height={cover.height} alt={cover.alt} loading="lazy" decoding="async" />
           </span>
-          {stream.caption && <span className="path-caption">{stream.caption}</span>}
           <span className="gild">වැඩි විස්තර බලන්න</span>
         </button>
       </div>

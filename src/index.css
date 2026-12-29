@@ -112,8 +112,6 @@ a { color: inherit; }
 .poster img { width: 100%; height: 100%; border-radius: .4rem; }
 .viewer-stage.is-many .poster { width: calc(min(100%, 46rem) * var(--z)); margin-block: 0; }
 .is-zoomed .poster { cursor: zoom-out; }
-.inquiry { margin: 0 auto; width: min(100%, 24rem); padding: 1.25rem; display: grid; gap: .8rem; text-align: center; }
-.inquiry p { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; line-height: 1.7; }
 
 /* Swipeable posters */
 .rail { position: relative; }
