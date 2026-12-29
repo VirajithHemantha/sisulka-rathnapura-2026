@@ -34,6 +34,9 @@ export function Closing() {
         <img className="closing-logo" data-rise src="/images/logo-light.webp" width="900" height="465" loading="lazy" alt="සිසුල්කා රත්නපුර" />
         <button type="button" className="gild gild-big" onClick={share}>ආරාධනාව බෙදාගන්න</button>
       </div>
+      <p className="credit" lang="en">
+        Design by <a href="https://www.invitemintsl.lk/" target="_blank" rel="noopener">InviteMint</a>
+      </p>
     </section>
   );
 }
