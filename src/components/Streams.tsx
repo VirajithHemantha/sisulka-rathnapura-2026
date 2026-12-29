@@ -15,6 +15,10 @@ export function Streams() {
         <nav aria-label="විෂය ධාරා">
           {STREAMS.map((x) => <a key={x.id} className={`to-${x.id}`} href={`#path-${x.id}`}>{x.name}</a>)}
         </nav>
+        <p className="free" data-rise>
+          <span>ආරම්භක සම්මන්ත්‍රණය</span>
+          <strong>සම්පූර්ණයෙන් ම නොමිලේ</strong>
+        </p>
       </div>
       <ul>
         {STREAMS.map((x) => <Pathway key={x.id} stream={x} onOpen={(from) => setActive({ stream: x, from })} />)}

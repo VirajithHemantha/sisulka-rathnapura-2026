@@ -10,36 +10,31 @@ export interface Stream {
   posters: Poster[];
 }
 
-const scienceMaths = poster('science-maths', 1600, 1600, '2029 Science / Maths විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය');
-
-/** To change a poster, replace its image files and update the size here. */
+/** Teacher lists cut from the official 2029 flyers. To change a poster, replace its image files and update the size here. */
 export const STREAMS: Stream[] = [
   {
     // Biological and Physical Science share one official poster, so they share one card.
     id: 'science',
     name: 'විද්‍යා / ගණිත',
     english: 'Biological & Physical Science',
-    posters: [scienceMaths],
+    posters: [poster('teachers-science', 1600, 2025, '2029 විද්‍යා / ගණිත විෂයන් සහ ගුරුවරුන්')],
   },
   {
     id: 'commerce',
     name: 'වාණිජ',
     english: 'Commerce',
-    posters: [poster('commerce', 1600, 1600, '2029 වාණිජ විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය')],
+    posters: [poster('teachers-commerce', 1600, 2122, '2029 වාණිජ විෂයන් සහ ගුරුවරුන්')],
   },
   {
     id: 'tech',
     name: 'තාක්ෂණවේදය',
     english: 'Technology',
-    posters: [
-      poster('technology', 1800, 1800, '2029 තාක්ෂණවේදය විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය'),
-      poster('technology-team', 2000, 1872, '2029 තාක්ෂණවේදය නව පන්ති සහ පෙර වසරවල ප්‍රතිඵල'),
-    ],
+    posters: [poster('teachers-tech', 1800, 2244, '2029 තාක්ෂණවේදය විෂයන් සහ ගුරුවරුන්')],
   },
   {
     id: 'arts',
     name: 'කලා',
     english: 'Arts',
-    posters: [poster('arts', 1800, 2058, '2029 කලා විෂයන් සහ ගුරුවරුන් ඇතුළත් නිල පෝස්ටරය')],
+    posters: [poster('teachers-arts', 1800, 2459, '2029 කලා විෂයන් සහ ගුරුවරුන්')],
   },
 ];
