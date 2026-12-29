@@ -24,7 +24,7 @@ export function PosterRail({ label, items, onOpen }: { label: string; items: Ite
           <li key={poster.src} data-rise>
             <button type="button" onClick={(e) => onOpen(poster, (e.currentTarget.querySelector('img') as HTMLElement).getBoundingClientRect())} aria-haspopup="dialog">
               <span className="rail-frame">
-                <img src={poster.thumb} width={poster.width} height={poster.height} alt={poster.alt} loading="lazy" />
+                <img src={poster.thumb} width={poster.width} height={poster.height} alt={poster.alt} loading="lazy" decoding="async" />
               </span>
               {year && <span className="rail-year">{year}</span>}
               {caption && <span className="rail-caption">{caption}</span>}

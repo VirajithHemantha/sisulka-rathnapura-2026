@@ -7,6 +7,19 @@ const SIZE = {
   chip: [400, 303], quill: [360, 436], brush: [320, 480], compass: [300, 587], flask: [280, 410], pin: [280, 427], sprig: [360, 648], wheel: [150, 150], bus: [1100, 391],
 } as const;
 
+/** Images drawn with a built-in soft shadow, and the margin it needs as a share of the width */
+const SHADOW: Partial<Record<keyof typeof SIZE, number>> = {
+  year: 0.14, cap: 0.1, book: 0.1, 'book-top': 0.1, sprig: 0.13, 'pencil-top': 0.2, coins: 0.12, microscope: 0.16, robot: 0.12, stack: 0.15, bus: 0.06,
+};
+
+/** Size and style that let the shadow spill outside the object's own box. */
+export function box(name: keyof typeof SIZE) {
+  const [w, h] = SIZE[name];
+  const p = SHADOW[name] ?? 0;
+  const m = Math.round(p * w);
+  return { width: w + 2 * m, height: h + 2 * m, style: p ? ({ width: `${100 + p * 200}%`, maxWidth: 'none', margin: `${-p * 100}%` } as CSSProperties) : undefined };
+}
+
 interface Props {
   name: keyof typeof SIZE;
   className?: string;
@@ -18,10 +31,10 @@ interface Props {
 }
 
 export function Obj({ name, className = '', depth, float, eager }: Props) {
-  const [w, h] = SIZE[name];
+  const { width, height, style } = box(name);
   return (
     <span className={`obj ${className}`} data-depth={depth} aria-hidden="true">
-      <img className={float ? 'float' : undefined} style={float ? ({ '--t': `${float}s` } as CSSProperties) : undefined} src={`/scene/${name}.webp`} width={w} height={h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img className={float ? 'float' : undefined} style={float ? ({ ...style, '--t': `${float}s` } as CSSProperties) : style} src={`/scene/${name}.webp`} width={width} height={height} alt="" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'low' : undefined} decoding="async" />
     </span>
   );
 }

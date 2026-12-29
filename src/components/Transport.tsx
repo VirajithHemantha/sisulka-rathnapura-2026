@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Poster } from '../data/posters';
 import { REGIONS, TRANSPORT_GALLERY, TRANSPORT_NOTES, TRANSPORT_POSTER } from '../data/transport';
-import { Edge } from './Obj';
+import { box, Edge } from './Obj';
 import { PosterDialog } from './PosterDialog';
 import { PosterRail } from './PosterRail';
 
@@ -33,7 +33,7 @@ export function Transport() {
             <path d="M0 101Q50 66 100 101Z" fill="#0f4a2b" />
           </svg>
           <div className="bus" data-bus>
-            <img src="/scene/bus.webp" width="1100" height="391" alt="" loading="lazy" />
+            <img src="/scene/bus.webp" {...box('bus')} alt="" loading="lazy" decoding="async" />
             <img className="wheel wheel-a" src="/scene/wheel.webp" width="150" height="150" alt="" loading="lazy" />
             <img className="wheel wheel-b" src="/scene/wheel.webp" width="150" height="150" alt="" loading="lazy" />
           </div>

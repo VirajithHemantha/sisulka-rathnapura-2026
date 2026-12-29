@@ -17,7 +17,7 @@ export function Pathway({ stream, onOpen }: { stream: Stream; onOpen: (from: DOM
         <div className="path-env" aria-hidden="true"><Environment /></div>
         <button type="button" className="path-poster" aria-haspopup="dialog" onClick={(e) => onOpen((e.currentTarget.querySelector('img') as HTMLElement).getBoundingClientRect())}>
           <span className="path-frame">
-            <img src={cover.thumb} width={cover.width} height={cover.height} alt={cover.alt} loading="lazy" />
+            <img src={cover.thumb} width={cover.width} height={cover.height} alt={cover.alt} loading="lazy" decoding="async" />
           </span>
           {stream.caption && <span className="path-caption">{stream.caption}</span>}
           <span className="gild">වැඩි විස්තර බලන්න</span>

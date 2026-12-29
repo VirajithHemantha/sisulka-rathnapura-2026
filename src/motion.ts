@@ -19,6 +19,18 @@ export function initMotion(root: HTMLElement) {
   const live = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting)), { rootMargin: '80px' });
   root.querySelectorAll('[data-live]').forEach((el) => live.observe(el));
 
+  // Fetch each section's pictures about a screen before it is reached, on every browser
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target);
+    e.target.classList.add('is-near');
+    e.target.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => {
+      if (i.closest('section, .path') === e.target && !i.closest('.rail li:nth-child(n+3)')) i.loading = 'eager';
+    });
+  }), { rootMargin: '1000px 0px' });
+  root.classList.add('has-motion');
+  root.querySelectorAll('section, .path').forEach((el) => near.observe(el));
+
   const mm = gsap.matchMedia();
   let hero: gsap.core.Timeline | undefined;
 
@@ -142,6 +154,7 @@ export function initMotion(root: HTMLElement) {
     destroy: () => {
       window.removeEventListener('load', onLoad);
       live.disconnect();
+      near.disconnect();
       mm.revert();
     },
   };

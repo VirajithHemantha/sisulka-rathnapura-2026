@@ -18,12 +18,16 @@ export const CONTACT = {
   whatsapp: '94706330330',
 };
 
-/**
- * Opens a Google Maps search for the institute by name.
- * Replace with the institute's own Google Maps share link when available.
- */
+export const SOCIAL = {
+  facebook: 'https://www.facebook.com/SisulkaRatnapura',
+  instagram: 'https://www.instagram.com/sisulka_ratnapura/',
+  /** The institute's Google listing */
+  google: 'https://share.google/4kOzJLg1v3wgbRzXf',
+};
+
+/** Google Maps, by the exact name on the institute's Google listing. */
 export const MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sisulka Higher Education Ratnapura');
+  'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Sisulka Higher Education (Pvt) Ltd, Ratnapura');
 
 export const whatsappLink = (message: string) =>
   `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(message)}`;

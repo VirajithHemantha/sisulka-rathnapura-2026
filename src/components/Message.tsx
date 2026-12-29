@@ -8,7 +8,7 @@ export function Message({ name }: { name: string }) {
       <div className="letter">
         <div className="letter-gleam" aria-hidden="true" />
         <div className="letter-paper">
-          <img src="/images/logo-red.webp" width="900" height="465" loading="lazy" alt="" />
+          <img src="/images/logo-red.webp" width="600" height="310" loading="lazy" decoding="async" alt="" />
           {name && <p className="letter-name"><Words text={`ආදරණීය ${name},`} /></p>}
           <p><Words text="ඔබේ අනාගත සිහින සැබෑ කරගැනීමේ නව ගමන ආරම්භ කිරීමට කාලයයි." /></p>
           <p>

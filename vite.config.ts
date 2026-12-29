@@ -9,6 +9,8 @@ export default defineConfig(({ mode }) => {
   return {
     // Only optimized files in static/ are published. public/ holds the original source artwork.
     publicDir: 'static',
+    // Older Android phones and iPhones are common, so translate newer syntax for them.
+    build: { target: ['es2020', 'chrome80', 'safari13.1'] },
     plugins: [
       react(),
       { name: 'site-url', transformIndexHtml: (html: string) => html.replaceAll('%SITE_URL%', siteUrl) },

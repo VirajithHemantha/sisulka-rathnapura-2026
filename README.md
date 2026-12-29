@@ -19,7 +19,7 @@ Add the student's name to the address:
 | Results gallery | `src/data/results.ts` |
 | Background music | Replace `static/audio/sisulka-theme.m4a` (original instrumental made for this site) |
 | Bus routes, times, numbers | `src/data/transport.ts` |
-| Event date, phones, WhatsApp, map link | `src/data/site.ts` (calendar file: `static/sisulka-2029.ics`) |
+| Event date, phones, WhatsApp, map, Facebook, Instagram and Google links | `src/data/site.ts` (calendar file: `static/sisulka-2029.ics`) |
 
 Only `static/` is published. The full-size original artwork is kept outside this repository.
 

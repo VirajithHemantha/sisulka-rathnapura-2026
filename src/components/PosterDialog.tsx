@@ -25,7 +25,10 @@ export function PosterDialog({ title, subtitle, posters, from, onClose, children
 
   useLayoutEffect(() => {
     const d = dialog.current;
-    if (d && !d.open) d.showModal();
+    if (d && !d.open) {
+      if (d.showModal) d.showModal();
+      else d.setAttribute('open', '');
+    }
     document.documentElement.classList.add('is-locked');
     const first = stage.current?.querySelector<HTMLElement>('.poster');
     if (first && from && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -113,7 +116,7 @@ export function PosterDialog({ title, subtitle, posters, from, onClose, children
             {zoom ? 'කුඩා කරන්න' : 'විශාල කරන්න'}
           </button>
         )}
-        <button type="button" className="viewer-close" onClick={() => dialog.current?.close()} aria-label="වසන්න">
+        <button type="button" className="viewer-close" onClick={() => (dialog.current?.close ? dialog.current.close() : onClose())} aria-label="වසන්න">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19" /></svg>
         </button>
       </header>
